@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>视频号 9:16 ＆ 小红书 3:4 素材台 · 为什么聪明人炒股也总亏钱？跨不过这 4 道关</title>
+  <style>
+    :root {
+      --bg: #111615;
+      --panel: #1a2220;
+      --panel-2: #222d2a;
+      --ink: #f4f1ea;
+      --muted: #9aa6a1;
+      --gold: #e5b869;
+      --gold-soft: rgba(229, 184, 105, 0.16);
+      --green: #184c3f;
+      --green-bright: #34a882;
+      --red: #e06c5a;
+      --blue: #52a2c4;
+      --line: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(17, 22, 21, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+    .tag-pill {
+      background: var(--gold-soft); color: var(--gold);
+      border: 1px solid rgba(229, 184, 105, 0.35);
+      padding: 2px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      appearance: none; border: 1px solid var(--line);
+      background: var(--panel-2); color: var(--ink);
+      padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { background: #2c3a36; border-color: rgba(255,255,255,0.25); }
+    .btn.gold { background: var(--gold); color: #141917; border-color: var(--gold); }
+    .btn.gold:hover { background: #ecc47c; }
+
+    .workspace {
+      max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px;
+      display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: start;
+    }
+    .stage-col { position: sticky; top: 68px; display: flex; flex-direction: column; align-items: center; }
+    .phone-reel {
+      width: 378px; height: 672px;
+      background: linear-gradient(165deg, #112e26 0%, #0b1916 55%, #121c1a 100%);
+      border-radius: 24px; border: 6px solid #2b3532;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 26px 20px 22px; user-select: none;
+    }
+    .phone-reel::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 28px 28px; pointer-events: none;
+    }
+    .reel-top {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(229, 184, 105, 0.22); padding-bottom: 10px;
+    }
+    .reel-brand { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 0.5px; }
+    .reel-step-indicator {
+      font-size: 11px; color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 99px;
+    }
+    .reel-body {
+      position: relative; z-index: 2; flex: 1;
+      display: flex; flex-direction: column; justify-content: center; padding: 10px 0;
+    }
+    .slide { display: none; animation: slideFade 0.32s ease; }
+    .slide.active { display: block; }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-kicker {
+      display: inline-block; background: var(--gold-soft); color: var(--gold);
+      border: 1px solid rgba(229,184,105,0.35);
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .slide-title {
+      font-size: 24px; line-height: 1.28; font-weight: 800; color: #ffffff;
+      margin: 0 0 12px; letter-spacing: 0.2px;
+    }
+    .slide-title .hl { color: var(--gold); }
+    .slide-title .green { color: #5ce0b5; }
+    .slide-sub { font-size: 13.5px; color: #c6d1cd; line-height: 1.55; margin: 0 0 14px; }
+
+    .v-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px; padding: 12px 13px; margin-bottom: 9px;
+    }
+    .v-card.gold-border { border-color: rgba(229, 184, 105, 0.55); background: rgba(229, 184, 105, 0.09); }
+    .v-card.green-border { border-color: rgba(92, 224, 181, 0.5); background: rgba(24, 76, 63, 0.45); }
+    .v-card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 4px;
+    }
+    .v-card-num { font-size: 14px; font-weight: 800; color: var(--gold); }
+    .v-card-desc { font-size: 12px; color: #b8c4bf; line-height: 1.46; }
+
+    .reel-caption-box {
+      position: relative; z-index: 2;
+      background: rgba(0, 0, 0, 0.62);
+      border: 1px solid rgba(229, 184, 105, 0.35);
+      border-radius: 10px; padding: 9px 12px; text-align: center;
+      min-height: 54px; display: flex; align-items: center; justify-content: center;
+    }
+    .reel-caption-text { font-size: 13.5px; font-weight: 700; color: #fff; line-height: 1.42; }
+    .reel-caption-text span { color: var(--gold); }
+
+    .stage-controls {
+      margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    }
+    .dots { display: flex; gap: 6px; margin: 0 6px; }
+    .dot {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line);
+      background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .dot.active { background: var(--gold); color: #141917; border-color: var(--gold); }
+
+    .script-col { display: flex; flex-direction: column; gap: 20px; }
+    .panel-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 12px;
+    }
+    .panel-head h2 { font-size: 17px; margin: 0; color: #fff; }
+    .scene-list { display: flex; flex-direction: column; gap: 12px; }
+    .scene-item {
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .scene-item:hover { border-color: rgba(229, 184, 105, 0.4); }
+    .scene-item.active {
+      border-color: var(--gold); background: rgba(229, 184, 105, 0.08); box-shadow: 0 0 0 1px var(--gold);
+    }
+    .scene-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 6px;
+    }
+    .scene-time { color: var(--muted); font-weight: 500; }
+    .scene-lines { font-size: 15px; line-height: 1.68; color: #fff; margin: 0; }
+    .scene-lines strong { color: var(--gold); background: rgba(229,184,105,0.14); padding: 0 4px; border-radius: 4px; }
+    .meta-box {
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.65;
+    }
+    .meta-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+    body.record-mode .topbar, body.record-mode .script-col { display: none !important; }
+    body.record-mode .workspace { grid-template-columns: 1fr; padding: 12px; min-height: 100vh; align-items: center; justify-items: center; }
+    body.record-mode .stage-col { position: static; }
+    body.record-mode .phone-reel { width: 432px; height: 768px; border: none; border-radius: 0; }
+
+    /* Xiaohongshu 3:4 Note Grid Mode */
+    .xhs-section { display: none; max-width: 1240px; margin: 0 auto; padding: 22px 20px 64px; }
+    body.xhs-mode .workspace { display: none; }
+    body.xhs-mode .xhs-section { display: block; }
+    .xhs-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;
+    }
+    .xhs-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(348px, 1fr)); gap: 22px; justify-items: center;
+    }
+    .xhs-card {
+      width: 360px; height: 480px;
+      background: linear-gradient(165deg, #112e26 0%, #0b1916 60%, #121c1a 100%);
+      border-radius: 16px; border: 1px solid rgba(229, 184, 105, 0.28);
+      padding: 20px 18px 16px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,0.38);
+    }
+    .xhs-card .slide { display: block !important; animation: none !important; }
+    .xhs-card .slide-title { font-size: 20.5px; margin-bottom: 8px; }
+    .xhs-card .slide-sub { font-size: 12.5px; margin-bottom: 10px; }
+    .xhs-card .v-card { padding: 9px 11px; margin-bottom: 7px; }
+    .xhs-card .v-card-head { font-size: 12.5px; }
+    .xhs-card .v-card-desc { font-size: 11.5px; }
+    .xhs-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; font-size: 11px; color: rgba(255,255,255,0.6);
+    }
+    body.xhs-ivory .xhs-card {
+      background: #faf7f0; border: 1px solid #dfd8c8; color: #17211d; box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+    }
+    body.xhs-ivory .xhs-card .reel-brand { color: #184c3f; }
+    body.xhs-ivory .xhs-card .reel-step-indicator { background: #e9e4d8; color: #44514b; }
+    body.xhs-ivory .xhs-card .slide-kicker { background: #e4efe9; color: #184c3f; border-color: #b7d2c5; }
+    body.xhs-ivory .xhs-card .slide-title { color: #17211d; }
+    body.xhs-ivory .xhs-card .slide-title .hl { color: #b86b1b; }
+    body.xhs-ivory .xhs-card .slide-title .green { color: #184c3f; }
+    body.xhs-ivory .xhs-card .slide-sub { color: #44514b; }
+    body.xhs-ivory .xhs-card .v-card { background: #ffffff; border-color: #dfd8c8; }
+    body.xhs-ivory .xhs-card .v-card.gold-border { background: #fcf4e8; border-color: #e5c494; }
+    body.xhs-ivory .xhs-card .v-card.green-border { background: #eef5f1; border-color: #b5d1c3; }
+    body.xhs-ivory .xhs-card .v-card-head { color: #17211d; }
+    body.xhs-ivory .xhs-card .v-card-num { color: #b86b1b; }
+    body.xhs-ivory .xhs-card .v-card-desc { color: #44514b; }
+    body.xhs-ivory .xhs-card .xhs-foot { border-top-color: #e2dcd0; color: #63706a; }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .stage-col { position: static; }
+      .phone-reel { width: 100%; max-width: 378px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span>🎬 第 7 期：为什么聪明人炒股也总亏钱？这 4 道关太真实了（视频号 9:16 ＆ 小红书 3:4）</span>
+      <span class="tag-pill">一鱼三吃 · 炒股四关拆解</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="wechat-stock-4-hurdles.html">📄 公众号图文版</a>
+      <button type="button" class="btn gold" id="xhsModeBtn">📕 切换小红书 3:4 笔记模式（7图平铺）</button>
+      <button type="button" class="btn" id="autoPlayBtn">▶️ 自动轮播演示</button>
+      <button type="button" class="btn" id="recordModeBtn">🖥️ 纯净录屏模式</button>
+      <button type="button" class="btn" id="copyScriptBtn">📋 复制视频号口播稿</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- Left: 9:16 Vertical Stage -->
+    <div class="stage-col">
+      <div class="phone-reel" id="phoneReel">
+        <div class="reel-top">
+          <span class="reel-brand">安康 · 家庭财务与风险诊断</span>
+          <span class="reel-step-indicator" id="stepCounter">第 1 / 7 幕</span>
+        </div>
+
+        <div class="reel-body">
+          <!-- Slide 1: Hook -->
+          <div class="slide active" data-index="0">
+            <span class="slide-kicker">家庭投资真相 · 四关自查</span>
+            <h3 class="slide-title">为什么聪明人炒股也总亏？<br />跨不过这 <span class="hl">4 道关</span>，牛市也是提款机</h3>
+            <p class="slide-sub">多数人以为亏在「没看准行情」，其实个人炒股要赢，必须同时闯过这 4 道铁门槛：</p>
+            <div class="v-card gold-border">
+              <div class="v-card-head">
+                <span>① 技能关 ＋ ② 对手关</span>
+                <span style="color:#e06c5a">业余挑战职业超算</span>
+              </div>
+              <div class="v-card-desc">3 分钟开户未练熟技能，第一秒就和全职机构、百亿量化同台博弈。</div>
+            </div>
+            <div class="v-card green-border">
+              <div class="v-card-head">
+                <span>③ 人性关 ＋ ④ 期限关（最致命）</span>
+                <span style="color:#5ce0b5">倒金字塔 ＆ 序列风险</span>
+              </div>
+              <div class="v-card-desc">底部下小注、山顶押身家；更怕家里急用钱的那天，股市刚好在谷底。</div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Hurdle 1 (Skill Learning Curve) -->
+          <div class="slide" data-index="1">
+            <span class="slide-kicker">第 1 关 · 技能的学习曲线</span>
+            <h3 class="slide-title">外科医生要练 <span class="hl">8 年</span>才敢主刀<br />为什么你 <span class="green">3 分钟开户</span>就敢押身家？</h3>
+            <p class="slide-sub">如果不靠运气，任何能持续赚钱的专业技能都有陡峭的学习曲线：</p>
+            <div class="v-card gold-border">
+              <div class="v-card-head">
+                <span>🩺 本职工作敬畏专业 vs 股市盲目自信</span>
+                <span class="v-card-num">学费 = 本金</span>
+              </div>
+              <div class="v-card-desc">
+                • 医学生读 5 年本科 + 3 年规培、站几百台手术拉钩，才敢主刀一台阑尾炎；<br />
+                • 可到了股市，很多人连一张资产负债表都没读完，花 3 分钟刷脸开户，就敢把全家人省吃俭用几年的积蓄直接打进去练手。
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Hurdle 2 (No Beginner Village) -->
+          <div class="slide" data-index="2">
+            <span class="slide-kicker">第 2 关 · 残酷的对手盘</span>
+            <h3 class="slide-title">技艺尚未纯熟，却跳进了<br />唯一没有<span class="hl">「新手村」</span>的修罗场</h3>
+            <p class="slide-sub">打羽毛球、下围棋都有业余组保护，唯独股市进场第一秒就是奥运赛场：</p>
+            <div class="v-card">
+              <div class="v-card-head">
+                <span>📱 你的状态：兼职碎片时间</span>
+                <span style="color:var(--muted)">午休 10 分钟下单</span>
+              </div>
+              <div class="v-card-desc">白天忙本职工作，靠群消息、短视频和情绪临时决定买卖。</div>
+            </div>
+            <div class="v-card gold-border">
+              <div class="v-card-head">
+                <span>🤖 你的对手：全职机构 ＋ 量化超算</span>
+                <span style="color:#e06c5a">降维打击</span>
+              </div>
+              <div class="v-card-desc">几十人研究员团队跟踪高频数据 + 毫秒级量化超算收割情绪滑点 + 券商旱涝保收抽佣金。</div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Hurdle 3 (Human Nature & Inverted Pyramid) -->
+          <div class="slide" data-index="3">
+            <span class="slide-kicker">第 3 关 · 生理本能与纪律陷阱</span>
+            <h3 class="slide-title">为什么聪明人也逃不过<br /><span class="hl">「倒金字塔加仓」</span>？</h3>
+            <p class="slide-sub">暴跌时杏仁核触发恐慌，暴涨时多巴胺劫持理智，导致最致命的仓位倒挂：</p>
+            <div class="v-card gold-border">
+              <div class="v-card-head">
+                <span>📐 底部赚小钱，山顶输身家</span>
+                <span style="color:#e06c5a">一次回调全吞光</span>
+              </div>
+              <div class="v-card-desc">
+                • <strong>底部 2800 点</strong>：胆子最小，只拿 <strong>5 万</strong> 试水，涨 30% 只赚 1.5 万；<br />
+                • <strong>涨到山顶沸腾时</strong>：彻底信了，把家里 <strong>150 万满仓梭哈</strong>；<br />
+                • 结果山顶只需一次 <strong>15% 正常回调</strong>（亏 22.5 万），就把全年利润吞光还倒贴本金！
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 5: Hurdle 4 (Sequence of Returns Risk) -->
+          <div class="slide" data-index="4">
+            <span class="slide-kicker">第 4 关 · 最致命的「期限错配」</span>
+            <h3 class="slide-title">股市最大的风险不是跌，而是<br /><span class="hl">「要用钱那天，它未必在高点」</span></h3>
+            <p class="slide-sub">就算你打算长期持有，家庭刚性账单也绝不会挑牛市高点才来：</p>
+            <div class="v-card gold-border">
+              <div class="v-card-head">
+                <span>⚠️ 提款期序列风险（被迫谷底割肉）</span>
+                <span class="v-card-num">筹码永久丧失</span>
+              </div>
+              <div class="v-card-desc">
+                • 孩子 18 岁交学费、家人突发重疾急需 100 万、或者企业周转，都是<strong>刚性时点</strong>；<br />
+                • 若 200 万股票当年刚好撞上熊市缩水到 120 万，你被迫在地板价含泪割出 100 万交账单——剩下的 20 万就算明年翻倍，也永远回不来了。
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 6: The Solution (Externalize Discipline & Smoothing) -->
+          <div class="slide" data-index="5">
+            <span class="slide-kicker">破局解药 · 用结构代替意志力</span>
+            <h3 class="slide-title">把刚性账单交给<span class="green">「平滑底盘」</span><br />让股市里的钱真正无需择时</h3>
+            <div class="v-card green-border">
+              <div class="v-card-head">
+                <span>🛡️ 第一刀：医疗重疾护盾（免除生病割肉）</span>
+                <span style="color:#5ce0b5">专款买单</span>
+              </div>
+              <div class="v-card-desc">花几千到几万锁死大病账单，突发风险由保司现金池买单，绝不动用股票一分钱。</div>
+            </div>
+            <div class="v-card green-border">
+              <div class="v-card-head">
+                <span>📈 第二刀：分红保单「缓和机制 Smoothing」</span>
+                <span style="color:#5ce0b5">削平牛熊波动</span>
+              </div>
+              <div class="v-card-desc">丰年留存盈余、歉年照常派发，把上蹿下跳的股市削平成每年 5.5%～6.5% 的确定阶梯，哪年用钱都不踩空。</div>
+            </div>
+          </div>
+
+          <!-- Slide 7: Closing Summary & CTA -->
+          <div class="slide" data-index="6">
+            <span class="slide-kicker">一句话总结 · 建议截图保存</span>
+            <h3 class="slide-title">只有先锁死<span class="green">「免择时底盘」</span>的人<br />留在股市的<span class="hl">真子弹</span>才能赢到最后</h3>
+            <div class="v-card gold-border" style="padding:13px">
+              <div style="font-size:13px;color:#fff;line-height:1.6">
+                当未来 10 年的医疗、学费与养老硬账单都由保单契约 100% 托底后，你留在股市里的钱才永远不会被生活逼着在谷底割肉。
+              </div>
+            </div>
+            <div class="v-card">
+              <div class="v-card-head">
+                <span>📌 在线测算「真子弹额度」＆「保司缓和机制」</span>
+                <span style="color:var(--gold);font-size:12px">见下方公众号链接</span>
+              </div>
+              <div class="v-card-desc">点击下方链接，30 秒算出你家的炒股真子弹上限与底盘配置方案。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reel-caption-box">
+          <div class="reel-caption-text" id="reelCaption">
+            为什么聪明人炒股也总亏钱？因为没跨过<span>「技能、对手、人性、期限」</span>这四道关。
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="btn" id="prevSlideBtn">⬅️ 上一幕</button>
+        <div class="dots" id="slideDots">
+          <button type="button" class="dot active" data-go="0">1</button>
+          <button type="button" class="dot" data-go="1">2</button>
+          <button type="button" class="dot" data-go="2">3</button>
+          <button type="button" class="dot" data-go="3">4</button>
+          <button type="button" class="dot" data-go="4">5</button>
+          <button type="button" class="dot" data-go="5">6</button>
+          <button type="button" class="dot" data-go="6">7</button>
+        </div>
+        <button type="button" class="btn" id="nextSlideBtn">下一幕 ➡️</button>
+      </div>
+    </div>
+
+    <!-- Right: Teleprompter & Copy Pack -->
+    <div class="script-col">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2>🎙️ 90 秒视频号分镜口播逐字稿（点击卡片同步切换左侧画面）</h2>
+          <span class="tag-pill">第 7 期 · 炒股四关拆解</span>
+        </div>
+
+        <div class="scene-list" id="sceneList">
+          <div class="scene-item active" data-scene="0" data-caption="为什么聪明人炒股也总亏钱？因为没跨过<span>「技能、对手、人性、期限」</span>这四道关。">
+            <div class="scene-meta">
+              <span>第 1 幕 · 黄金前 3 秒钩子（为什么各行精英进股市也总亏？）</span>
+              <span class="scene-time">00:00 - 00:12</span>
+            </div>
+            <p class="scene-lines">
+              「身边很多在各自行业非常优秀的医生、工程师和企业主，一进股市却屡屡交出几十上百万的学费。多数人以为亏在某一次没看准行情，其实个人炒股要持续赢钱，必须同时闯过<strong>技能、对手、人性和期限</strong>这四道关。」
+            </p>
+          </div>
+
+          <div class="scene-item" data-scene="1" data-caption="外科医生要练 <span>8 年</span>才敢主刀，为什么你花 <span>3 分钟开户</span>就敢押上全家积蓄？">
+            <div class="scene-meta">
+              <span>第 2 幕 · 第 1 关（技能关）：陡峭的学习曲线</span>
+              <span class="scene-time">00:12 - 00:25</span>
+            </div>
+            <p class="scene-lines">
+              「第一关是技能关：如果不靠碰运气，任何专业技能都有漫长的学习过程。一个外科医生要读五年本科、三年规培，拉几百台钩才敢主刀一台阑尾炎；可到了股市，很多人连一张财报都没完整读过，<strong>花三分钟刷脸开个户，就敢把全家人攒了几年的积蓄打进去练手</strong>。」
+            </p>
+          </div>
+
+          <div class="scene-item" data-scene="2" data-caption="股市是唯一没有<span>「新手村」</span>的竞技场，进场第一秒你的对手就是<span>全职机构与百亿量化</span>。">
+            <div class="scene-meta">
+              <span>第 3 幕 · 第 2 关（对手关）：没有新手村的修罗场</span>
+              <span class="scene-time">00:25 - 00:39</span>
+            </div>
+            <p class="scene-lines">
+              「第二关是对手关：打羽毛球、玩游戏都有新手村保护，唯独股市没有。你技艺还没纯熟，趁着午休十分钟匆忙下单，坐在你对面的是<strong>全职研究员团队和每秒扫描上万单的百亿量化超算</strong>，还要被券商旱涝保收抽走佣金。」
+            </p>
+          </div>
+
+          <div class="scene-item" data-scene="3" data-caption="底部害怕只拿 5 万试水，涨到山顶全网沸腾时 150 万满仓——<span>「倒金字塔加仓」</span>一次回调全吞光。">
+            <div class="scene-meta">
+              <span>第 4 幕 · 第 3 关（人性关）：倒金字塔加仓陷阱</span>
+              <span class="scene-time">00:39 - 00:54</span>
+            </div>
+            <p class="scene-lines">
+              「第三关是人性与纪律：面对暴跌和暴涨，极少有人能克服生物本能。散户在底部时胆子最小，只敢拿 5 万试水；等涨到山顶全网沸腾时，把 150 万身家满仓杀进去——结果<strong>山顶一次 15% 的正常回调，就把大半年的利润全部吞光还倒贴本金</strong>。」
+            </p>
+          </div>
+
+          <div class="scene-item" data-scene="4" data-caption="最致命的第 4 关：哪怕你长期持有，<span>当家里急需用钱的那天，股市未必在高点等你</span>。">
+            <div class="scene-meta">
+              <span>第 5 幕 · 第 4 关（期限关 · 最致命）：要用钱时股市未必在高点</span>
+              <span class="scene-time">00:54 - 01:10</span>
+            </div>
+            <p class="scene-lines">
+              「最致命的是第四关：哪怕你打算长期持有，<strong>当家里真正要用钱的那一天，股市未必站在高点等你</strong>。孩子 18 岁交学费、家人突发大病急需一百万，都是刚性时点。如果那一年刚好撞上熊市谷底，你被迫在地板价含泪割肉交账单，那部分筹码就永远回不来了。」
+            </p>
+          </div>
+
+          <div class="scene-item" data-scene="5" data-caption="用<span>医疗重疾护盾 + 分红保单缓和机制</span>锁死硬账单，让机构替你削平牛熊波动。">
+            <div class="scene-meta">
+              <span>第 6 幕 · 破局解药：用保单底盘消除「被迫割肉」</span>
+              <span class="scene-time">01:10 - 01:23</span>
+            </div>
+            <p class="scene-lines">
+              「所以真正的破局之道，是先把刚性账单剥离出来：用重疾与医疗险锁死看病钱，用香港长期分红保单的<strong>缓和机制</strong>替你削平牛熊波动，确保哪一年提取教育金和养老金都不会踩空。」
+            </p>
+          </div>
+
+          <div class="scene-item" data-scene="6" data-caption="只有先锁死<span>「免择时底盘」</span>的人，留在股市里的<span>真子弹</span>才能从容赢到最后。">
+            <div class="scene-meta">
+              <span>第 7 幕 · 总结金句与导流</span>
+              <span class="scene-time">01:23 - 01:30</span>
+            </div>
+            <p class="scene-lines">
+              「<strong>只有先锁死免择时底盘的人，留在股市里的真子弹才能从容赢到最后。</strong>想测算你家的真子弹额度，直接点视频下方的公众号链接。」
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Xiaohongshu 3:4 Note Grid Section -->
+  <section class="xhs-section" id="xhsSection">
+    <div class="xhs-toolbar">
+      <div>
+        <strong style="font-size:15px;color:#fff;display:block;margin-bottom:3px;">📕 小红书 3:4 黄金比例笔记卡（共 7 张 · 360×480 标准封面比例）</strong>
+        <span style="font-size:12.5px;color:var(--muted);">支持一键切换「暖白杂志风」与「深色黑金风」，下方配好小红书标题与正文。</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="toggleXhsThemeBtn">☀️ 切换为「暖白杂志风」</button>
+        <button type="button" class="btn gold" id="copyXhsCopyBtn">📋 一键复制小红书标题 + 正文 + 标签</button>
+      </div>
+    </div>
+
+    <div class="xhs-grid" id="xhsGrid"></div>
+
+    <div class="panel-card" style="margin-top:24px;">
+      <div class="panel-head">
+        <h2>📕 小红书专属爆款标题与正文（可直接复制发布）</h2>
+        <span class="tag-pill">第 7 期 · 炒股四关拆解</span>
+      </div>
+      <div class="meta-box">
+        <strong>🔥 5 个小红书高点击标题（任选 1 个）</strong>
+        1. 为什么聪明人炒股也总亏钱？这 4 道关太真实了📉<br />
+        2. 股市最大的风险不是跌，是你要用钱那天它在谷底💡<br />
+        3. 外科医生练8年才敢主刀，为什么你3分钟开户就敢押身家？<br />
+        4. 底部下小注、山顶押身家：倒金字塔加仓有多痛？<br />
+        5. 只有先锁死「免择时底盘」的人，才拿得住真子弹🛡️
+      </div>
+      <div class="meta-box" id="xhsPostBody" style="margin-bottom:0;white-space:pre-line;">身边很多在各自行业非常优秀的医生、工程师、高管和企业主，工作上逻辑严密，一进股市却屡屡交出几十上百万的「学费」。
+
+多数人以为亏钱是因为「那一次没看准行情」，其实从概率与结构来看，个人炒股要持续赢钱，必须同时跨过下面这 4 道铁门槛👇
+
+1️⃣ 第一关（技能关）：外科医生练 8 年才敢主刀，你 3 分钟开户就敢押身家？
+如果不靠碰运气，任何能持续赚钱的专业技能都有陡峭的学习曲线。医学生读 5 年本科 + 3 年规培、站几百台手术拉钩才敢主刀阑尾炎；可到了股市，很多人连一张财报都没读完，3 分钟刷脸开户就把全家几年的积蓄打进去练手。
+
+2️⃣ 第二关（对手关）：技艺未熟，却跳进了唯一没有「新手村」的修罗场
+打羽毛球、玩游戏都有业余组保护，唯独股市没有新手村。你趁着午休 10 分钟看盘下单，坐在你对面的是几十人全职研究员团队 + 每秒扫描上万单的百亿量化超算 + 旱涝保收抽佣金的券商通道。
+
+3️⃣ 第三关（人性关）：考验人性的「倒金字塔加仓」
+面对暴跌和暴涨，极少有人能克服生物本能：
+• 底部 2800 点时胆子最小，只敢拿 5 万试水，涨 30% 只赚 1.5 万；
+• 等涨到山顶全网沸腾时，把 150 万身家满仓梭哈——结果山顶一次 15% 的正常回调（亏 22.5 万），就把全年利润吞光还倒贴本金！
+
+4️⃣ 第四关（期限关 · 最致命）：要用钱的那天，股市未必在高点等你
+哪怕你打算「装死长期持有」，家里用钱的刚性时点（孩子 18 岁交留学学费、家人突发重疾急需 100 万、60 岁退休领生活费）也绝不会挑牛市高点才来。一旦用钱那年刚好撞上熊市谷底，被迫在地板价含泪割肉交账单，那部分筹码就永远回不来了。
+
+🛡️ 真正的破局之道：用结构代替意志力
+• 第一步：用重疾+高端医疗险锁死医疗账单，免除「生病被迫在谷底割肉」；
+• 第二步：用香港长期分红保单的「缓和机制（Smoothing）」削平牛熊波动，把教育金与养老金变成每年 5.5%～6.5% 的确定阶梯；
+• 第三步：当未来 10 年硬账单都由底盘 100% 托底后，你留在股市里的「真子弹」才真正拿得住、赢到最后✨。
+
+#理性投资 #炒股真相 #家庭资产配置 #中产家庭财务 #序列风险 #香港保险 #分红险缓和机制 #投资心理学 #家庭风险管理</div>
+    </div>
+  </section>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const scenes = Array.from(document.querySelectorAll('.scene-item'));
+    const stepCounter = document.getElementById('stepCounter');
+    const reelCaption = document.getElementById('reelCaption');
+    let current = 0;
+    let timer = null;
+
+    function goToSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      scenes.forEach((sc, i) => sc.classList.toggle('active', i === current));
+      stepCounter.textContent = `第 ${current + 1} / ${slides.length} 幕`;
+      const cap = scenes[current]?.getAttribute('data-caption');
+      if (cap) reelCaption.innerHTML = cap;
+    }
+
+    document.getElementById('prevSlideBtn').addEventListener('click', () => goToSlide(current - 1));
+    document.getElementById('nextSlideBtn').addEventListener('click', () => goToSlide(current + 1));
+    dots.forEach(d => d.addEventListener('click', () => goToSlide(Number(d.dataset.go))));
+    scenes.forEach(sc => sc.addEventListener('click', () => goToSlide(Number(sc.dataset.scene))));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goToSlide(current + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(current - 1); }
+      else if (e.key === 'Escape' && document.body.classList.contains('record-mode')) {
+        document.body.classList.remove('record-mode');
+      }
+    });
+
+    const autoPlayBtn = document.getElementById('autoPlayBtn');
+    autoPlayBtn.addEventListener('click', () => {
+      if (timer) {
+        clearInterval(timer); timer = null;
+        autoPlayBtn.textContent = '▶️ 自动轮播演示';
+      } else {
+        autoPlayBtn.textContent = '⏸️ 暂停轮播';
+        timer = setInterval(() => goToSlide(current + 1), 4500);
+      }
+    });
+
+    document.getElementById('recordModeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('record-mode');
+    });
+
+    const copyScriptBtn = document.getElementById('copyScriptBtn');
+    copyScriptBtn.addEventListener('click', () => {
+      const lines = scenes.map(sc => {
+        const meta = sc.querySelector('.scene-meta').innerText.replace(/\n/g, ' ');
+        const text = sc.querySelector('.scene-lines').innerText.trim();
+        return `【${meta}】\n${text}`;
+      }).join('\n\n');
+      navigator.clipboard.writeText(lines).then(() => {
+        const orig = copyScriptBtn.textContent;
+        copyScriptBtn.textContent = '✅ 已复制 90 秒口播稿！';
+        setTimeout(() => { copyScriptBtn.textContent = orig; }, 3000);
+      });
+    });
+
+    // Build 7 Xiaohongshu 3:4 Cards
+    const xhsGrid = document.getElementById('xhsGrid');
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'xhs-card';
+      const clone = s.cloneNode(true);
+      clone.classList.add('active');
+      card.innerHTML = `
+        <div class="reel-top">
+          <span class="reel-brand">安康 · 家庭财务与风险诊断</span>
+          <span class="reel-step-indicator">${i === 0 ? '封面 · P1' : `P${i + 1} / 7`}</span>
+        </div>
+      `;
+      const bodyWrap = document.createElement('div');
+      bodyWrap.style.flex = '1';
+      bodyWrap.style.display = 'flex';
+      bodyWrap.style.flexDirection = 'column';
+      bodyWrap.style.justifyContent = 'center';
+      bodyWrap.appendChild(clone);
+      card.appendChild(bodyWrap);
+
+      const foot = document.createElement('div');
+      foot.className = 'xhs-foot';
+      foot.innerHTML = `<span>炒股四关拆解 · 技能/对手/人性/期限</span><span>向右滑看完整拆解 →</span>`;
+      card.appendChild(foot);
+      xhsGrid.appendChild(card);
+    });
+
+    const xhsModeBtn = document.getElementById('xhsModeBtn');
+    xhsModeBtn.addEventListener('click', () => {
+      const isXhs = document.body.classList.toggle('xhs-mode');
+      xhsModeBtn.textContent = isXhs
+        ? '🎬 切回视频号 9:16 竖屏演播台'
+        : '📕 切换小红书 3:4 笔记模式（7图平铺）';
+    });
+
+    if (location.search.includes('mode=xhs')) {
+      document.body.classList.add('xhs-mode');
+      xhsModeBtn.textContent = '🎬 切回视频号 9:16 竖屏演播台';
+    }
+
+    const toggleXhsThemeBtn = document.getElementById('toggleXhsThemeBtn');
+    toggleXhsThemeBtn.addEventListener('click', () => {
+      const isIvory = document.body.classList.toggle('xhs-ivory');
+      toggleXhsThemeBtn.textContent = isIvory
+        ? '🌙 切换为「深色黑金风」'
+        : '☀️ 切换为「暖白杂志风」';
+    });
+
+    const copyXhsCopyBtn = document.getElementById('copyXhsCopyBtn');
+    copyXhsCopyBtn.addEventListener('click', () => {
+      const bodyText = document.getElementById('xhsPostBody').innerText.trim();
+      const xhsFull = `为什么聪明人炒股也总亏钱？这 4 道关太真实了📉\n\n${bodyText}`;
+      navigator.clipboard.writeText(xhsFull).then(() => {
+        const orig = copyXhsCopyBtn.textContent;
+        copyXhsCopyBtn.textContent = '✅ 已复制小红书标题+正文+标签！';
+        setTimeout(() => { copyXhsCopyBtn.textContent = orig; }, 3000);
+      });
+    });
+  </script>
+</body>
+</html>
